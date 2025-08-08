@@ -1,0 +1,19 @@
+# environment.yml
+name: dal-tutorial
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - fastapi
+  - uvicorn
+  - sqlmodel
+  - sqlalchemy
+  - aiosqlite
+  - pytest
+  - pytest-asyncio
+  - fakeredis
+  - python-dotenv
+  - pip
+  - pip:
+    - redis[async]
+  

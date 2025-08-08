@@ -1,0 +1,18 @@
+version: "3.9"
+services:
+  web:
+    build: .
+    volumes:
+      - .:/app        # so changes to test.db stay on host (optional)
+    ports:
+      - "8000:8000"
+    depends_on:
+      - redis
+    environment:
+      - DATABASE_URL=sqlite+aiosqlite:////app/test.db
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - REDIS_DB=0
+
+  redis:
+    image: redis:7-alpine
